@@ -18,7 +18,7 @@ const episodeIntegration = (host: Location["host"]): Website | undefined => {
 		case host === "www.netflix.com": {
 			return netflix;
 		}
-		case host.startsWith("anime-sama."): {
+		case host.startsWith("anime-sama.") || host.startsWith("animes-sama."): {
 			return animesama;
 		}
 		default: {
