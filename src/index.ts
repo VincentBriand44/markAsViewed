@@ -66,7 +66,7 @@ const config = { childList: true, subtree: true, attributes: true };
 			const { pathname } = window.location;
 			const episode = pathname.split("/")[3];
 
-			if (!title || !title.textContent?.includes(episode)) return;
+			if (!title?.textContent?.includes(episode)) return;
 
 			watchlist.click();
 			setTimeout(() => window.close(), WINDOW_CLOSE_DELAY);
