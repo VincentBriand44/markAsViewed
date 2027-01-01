@@ -35,7 +35,7 @@ export const parseJsonLdData = (): ItemParse[] => {
 	return Array.from(scripts)
 		.map((script) => {
 			try {
-				return JSON.parse(script.innerText) as ItemParse;
+				return JSON.parse(script.textContent) as ItemParse;
 			} catch (error) {
 				console.error("Erreur lors du parsing JSON:", error);
 				return null;
