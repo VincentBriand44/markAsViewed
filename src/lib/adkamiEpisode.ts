@@ -2,10 +2,12 @@
 const EPISODE_PATH = /^\/anime\/(\d+)\/(\d+)\/(\d+)\/(\d+)\/(\d+)\/?$/;
 
 /**
- * Some animes are numbered continuously on AdKami (e.g. season 4 = episodes 73 to 96)
- * while other platforms number them per season (season 4 = episodes 1 to 24).
- * If the requested episode doesn't exist in the season, it is treated as its position
- * in the season and the page is redirected to the matching AdKami episode.
+ * Fixes episode numbers that don't exist in the requested AdKami season:
+ * - continuous numbering (the season doesn't start at 1, e.g. season 4 = episodes 73 to 96)
+ *   while other platforms number per season (1 to 24): the episode is treated as its
+ *   position in the season.
+ * - merged episodes (e.g. "1-2" listed as episode 1, the list goes 1, 3, 4...): redirect to
+ *   the closest previous existing episode.
  *
  * @returns true if a redirection has been triggered
  */
@@ -28,11 +30,19 @@ const fixEpisodeNumbering = (): boolean => {
 	const episodes = [...seasonEpisodes].sort((a, b) => a - b);
 	const requested = Number(episode);
 
-	if (episodes.length === 0 || episodes.includes(requested) || requested > episodes.length) {
-		return false;
-	}
+	if (episodes.length === 0 || episodes.includes(requested)) return false;
 
-	const target = episodes[requested - 1];
+	const continuousNumbering = episodes[0] > 1;
+	const lastEpisode = episodes[episodes.length - 1];
+
+	// Outside the list: episode not released on AdKami yet, don't mark another one
+	if (!continuousNumbering && requested > lastEpisode) return false;
+
+	const target = continuousNumbering
+		? episodes[requested - 1]
+		: episodes.filter((ep) => ep < requested).at(-1);
+
+	if (target === undefined) return false;
 
 	location.replace(`/anime/${id}/${target}/${kind}/${version}/${season}/${location.search}`);
 
