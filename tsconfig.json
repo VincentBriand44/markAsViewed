@@ -1,6 +1,7 @@
 {
 	"compilerOptions": {
 		"lib": ["ESNext", "DOM"],
+		"types": ["tampermonkey"],
 		"target": "ESNext",
 		"module": "ESNext",
 		"moduleDetection": "force",
