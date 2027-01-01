@@ -59,6 +59,11 @@ export interface Website {
 
 	animePosition?: string;
 	animeMutation?: string;
+
+	/** Site specific style for the episode buttons container (e.g. inline in a title) */
+	episodeContainerStyle?: Partial<CSSStyleDeclaration>;
+	/** Site specific buttons size, default 1rem */
+	episodeButtonSize?: string;
 }
 
 export type Pos = Element | null;
