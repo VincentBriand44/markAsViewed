@@ -1,3 +1,4 @@
+import fixEpisodeNumbering, { isDisplayedEpisode } from "./lib/adkamiEpisode";
 import { animeInject, buttonCheck, episodeInject } from "./lib/buttonIntegration";
 import goTo from "./lib/goTo";
 import episodeIntegration from "./lib/integrations";
@@ -45,6 +46,8 @@ const config = { childList: true, subtree: true, attributes: true };
 			return;
 		}
 
+		if (fixEpisodeNumbering()) return;
+
 		const locationSearch = location.search;
 
 		if (locationSearch.includes("kaddon-title")) {
@@ -66,7 +69,7 @@ const config = { childList: true, subtree: true, attributes: true };
 			const { pathname } = window.location;
 			const episode = pathname.split("/")[3];
 
-			if (!title?.textContent?.includes(episode)) return;
+			if (!title?.textContent?.includes(episode) || !isDisplayedEpisode()) return;
 
 			watchlist.click();
 			setTimeout(() => window.close(), WINDOW_CLOSE_DELAY);
